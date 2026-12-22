@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: "https://student-management-20-production.up.railway.app/api",
 });
 
 // Automatically attach JWT token
