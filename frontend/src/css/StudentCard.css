@@ -1,0 +1,198 @@
+.student-list {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 20px;
+
+}
+
+
+.student-card {
+
+  background: white;
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+
+}
+
+
+.student-card h3 {
+
+  margin-top: 0;
+
+  color: #1e293b;
+
+}
+
+
+.student-card p {
+
+  color: #475569;
+
+  margin: 8px 0;
+
+}
+
+
+.actions {
+
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 15px;
+
+}
+
+
+.edit-btn,
+.delete-btn {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  border: none;
+
+  padding: 9px 14px;
+
+  border-radius: 8px;
+
+  color: white;
+
+  cursor: pointer;
+
+  font-size: 14px;
+
+}
+
+
+.edit-btn {
+
+  background: #2563eb;
+
+}
+
+
+.edit-btn:hover {
+
+  background: #1d4ed8;
+
+}
+
+
+.delete-btn {
+
+  background: #dc2626;
+
+}
+
+
+.delete-btn:hover {
+
+  background: #b91c1c;
+
+}
+
+
+/* Edit area */
+
+.edit-box {
+
+  background: white;
+
+  padding: 25px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+
+  margin-bottom: 25px;
+
+  grid-column: 1 / -1;
+
+}
+
+
+.edit-box h3 {
+
+  margin-top: 0;
+
+  color: #1e293b;
+
+}
+
+
+.edit-box input {
+
+  width: 100%;
+
+  padding: 12px;
+
+  margin-bottom: 12px;
+
+  border-radius: 8px;
+
+  border: 1px solid #cbd5e1;
+
+}
+
+
+.edit-box button {
+
+  padding: 10px 18px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  margin-right: 10px;
+
+  cursor: pointer;
+
+  background: #2563eb;
+
+  color: white;
+
+}
+
+
+.edit-box button:last-child {
+
+  background: #64748b;
+
+}
+
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+
+  .student-list {
+
+    grid-template-columns: repeat(2, 1fr);
+
+  }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+  .student-list {
+
+    grid-template-columns: 1fr;
+
+  }
+
+} 
