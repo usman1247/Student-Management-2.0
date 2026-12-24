@@ -39,8 +39,15 @@ const studentSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
+image: {
+  type: String,
+  default: ""
+},
 
-
+imageFileId: {
+  type: String,
+  default: ""
+},
   },
   {
     timestamps: true,

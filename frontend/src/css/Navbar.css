@@ -47,7 +47,55 @@
 
 }
 
+.user-info {
 
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+}
+
+
+.profile-image {
+
+  width: 40px;
+
+  height: 40px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  border: 2px solid white;
+
+}
+
+
+.default-profile {
+
+  width: 40px;
+
+  height: 40px;
+
+  border-radius: 50%;
+
+  background: #475569;
+
+  color: white;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 18px;
+
+  font-weight: bold;
+
+}
 .logout-btn {
 
   display: flex;
@@ -102,5 +150,69 @@
     gap: 10px;
 
   }
+
+}
+.profile-wrapper {
+
+  position: relative;
+
+  width: 45px;
+
+  height: 45px;
+
+}
+
+
+.profile-image,
+.default-profile {
+
+  width: 45px;
+
+  height: 45px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+}
+
+
+
+.profile-edit {
+
+  position: absolute;
+
+  right: -5px;
+
+  bottom: -3px;
+
+  width: 20px;
+
+  height: 20px;
+
+  border-radius: 50%;
+
+  border: none;
+
+  background: #2563eb;
+
+  color: white;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 10px;
+
+  cursor: pointer;
+
+}
+
+
+.profile-edit:hover {
+
+  background: #1d4ed8;
 
 }

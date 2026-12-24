@@ -12,6 +12,13 @@ function StudentCard() {
 
   const [editingStudent, setEditingStudent] = useState(null);
 
+  const [editImage, setEditImage] = useState(null);
+
+
+  const [search, setSearch] = useState("");
+
+  const [searchBy, setSearchBy] = useState("all");
+
 
   const user = JSON.parse(localStorage.getItem("user"));
 
@@ -21,7 +28,18 @@ function StudentCard() {
 
     try {
 
-      const res = await api.get("/students");
+      const res = await api.get("/students", {
+
+        params: {
+
+          search,
+
+          searchBy
+
+        }
+
+      });
+
 
       setStudents(res.data);
 
@@ -36,11 +54,13 @@ function StudentCard() {
 
 
 
+
   useEffect(() => {
 
     fetchStudents();
 
-  }, []);
+  }, [search, searchBy]);
+
 
 
 
@@ -49,7 +69,9 @@ function StudentCard() {
 
 
     if (!window.confirm("Delete this student?"))
+
       return;
+
 
 
     try {
@@ -59,6 +81,7 @@ function StudentCard() {
 
 
       fetchStudents();
+
 
 
     } catch (error) {
@@ -77,28 +100,74 @@ function StudentCard() {
 
 
 
+
+
+
   const updateStudent = async () => {
 
 
     try {
 
 
+      const formData = new FormData();
+
+
+      formData.append(
+        "studentName",
+        editingStudent.studentName
+      );
+
+
+      formData.append(
+        "age",
+        editingStudent.age
+      );
+
+
+      formData.append(
+        "department",
+        editingStudent.department
+      );
+
+
+      formData.append(
+        "email",
+        editingStudent.email
+      );
+
+
+      formData.append(
+        "skills",
+        editingStudent.skills
+      );
+
+
+
+      if (editImage) {
+
+        formData.append(
+          "image",
+          editImage
+        );
+
+      }
+
+
+
+
       await api.put(
         `/students/${editingStudent._id}`,
-        {
-          studentName: editingStudent.studentName,
-          age: editingStudent.age,
-          department: editingStudent.department,
-          email: editingStudent.email,
-          skills: editingStudent.skills,
-        }
+        formData
       );
+
 
 
       alert("Student updated");
 
 
       setEditingStudent(null);
+
+      setEditImage(null);
 
 
       fetchStudents();
@@ -120,9 +189,63 @@ function StudentCard() {
 
 
 
+
+
+
+
+
   return (
 
     <div className="student-list">
+
+
+      <div className="filter-box">
+
+
+        <input
+
+          type="text"
+
+          placeholder="Search students..."
+
+          value={search}
+
+          onChange={(e)=>setSearch(e.target.value)}
+
+        />
+
+
+
+        <select
+
+          value={searchBy}
+
+          onChange={(e)=>setSearchBy(e.target.value)}
+
+        >
+
+          <option value="all">All</option>
+
+          <option value="studentName">Name</option>
+
+          <option value="email">Email</option>
+
+          <option value="department">Department</option>
+
+          <option value="skills">Skills</option>
+
+          <option value="age">Age</option>
+
+
+        </select>
+
+
+      </div>
+
+
+
+
+
 
 
 
@@ -130,81 +253,161 @@ function StudentCard() {
 
         <div className="edit-box">
 
+
           <h3>Edit Student</h3>
 
 
+
           <input
+
             value={editingStudent.studentName}
+
             onChange={(e)=>
+
               setEditingStudent({
+
                 ...editingStudent,
+
                 studentName:e.target.value
+
               })
+
             }
+
           />
 
 
+
           <input
+
             type="number"
+
             value={editingStudent.age}
+
             onChange={(e)=>
+
               setEditingStudent({
+
                 ...editingStudent,
+
                 age:e.target.value
+
               })
+
             }
+
           />
 
 
+
           <input
+
             value={editingStudent.department}
+
             onChange={(e)=>
+
               setEditingStudent({
+
                 ...editingStudent,
+
                 department:e.target.value
+
               })
+
             }
+
           />
 
 
+
           <input
+
             value={editingStudent.email}
+
             onChange={(e)=>
+
               setEditingStudent({
+
                 ...editingStudent,
+
                 email:e.target.value
+
               })
+
             }
+
           />
 
 
+
           <input
+
             value={editingStudent.skills || ""}
+
             onChange={(e)=>
+
               setEditingStudent({
+
                 ...editingStudent,
+
                 skills:e.target.value
+
               })
+
             }
+
+          />
+
+
+
+          <input
+
+            type="file"
+
+            accept="image/*"
+
+            onChange={(e)=>
+
+              setEditImage(e.target.files[0])
+
+            }
+
           />
 
 
 
           <button onClick={updateStudent}>
+
             Save
+
           </button>
 
 
+
           <button
-            onClick={() => setEditingStudent(null)}
+
+            onClick={() => {
+
+              setEditingStudent(null);
+
+              setEditImage(null);
+
+            }}
+
           >
+
             Cancel
+
           </button>
 
 
         </div>
 
       )}
+
+
+
+
 
 
 
@@ -223,9 +426,27 @@ function StudentCard() {
 
 
             <div
+
               className="student-card"
+
               key={student._id}
+
             >
+
+
+              <img
+
+                src={
+                  student.image ||
+                  "https://via.placeholder.com/100"
+                }
+
+                alt={student.studentName}
+
+                className="student-image"
+
+              />
+
 
 
               <h3>
@@ -233,9 +454,11 @@ function StudentCard() {
               </h3>
 
 
+
               <p>
                 Age: {student.age}
               </p>
+
 
 
               <p>
@@ -243,9 +466,11 @@ function StudentCard() {
               </p>
 
 
+
               <p>
                 Email: {student.email}
               </p>
+
 
 
               <p>
@@ -253,9 +478,12 @@ function StudentCard() {
               </p>
 
 
+
               <p>
                 Created by: {student.owner?.name}
               </p>
+
+
 
 
 
@@ -268,27 +496,41 @@ function StudentCard() {
 
 
                     <button
+
                       className="edit-btn"
-                      onClick={() =>
-                        setEditingStudent(student)
-                      }
+
+                      onClick={() => {
+
+                        setEditingStudent(student);
+
+                        setEditImage(null);
+
+                      }}
+
                     >
 
                       <FaEdit />
+
                       Edit
 
                     </button>
 
 
 
+
+
                     <button
+
                       className="delete-btn"
+
                       onClick={() =>
                         deleteStudent(student._id)
                       }
+
                     >
 
                       <FaTrash />
+
                       Delete
 
                     </button>
@@ -303,6 +545,8 @@ function StudentCard() {
 
 
 
+
+
             </div>
 
 
@@ -310,6 +554,8 @@ function StudentCard() {
 
         )
       }
+
+
 
 
 

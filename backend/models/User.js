@@ -7,7 +7,15 @@ const userSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+profileImage: {
+  type: String,
+  default: ""
+},
 
+profileImageFileId: {
+  type: String,
+  default: ""
+},
     email: {
       type: String,
       required: true,

@@ -1,5 +1,7 @@
 const Student = require("../models/Student");
 
+const imagekit = require("../config/imagekit");
+
 
 // ==========================
 // Add Student
@@ -26,17 +28,53 @@ const addStudent = async (req, res) => {
     }
 
 
+    let imageUrl = "";
+    let imageFileId = "";
+
+
+    if (req.file) {
+
+
+      const uploadedImage = await imagekit.upload({
+
+        file: req.file.buffer,
+
+        fileName: `${Date.now()}-${req.file.originalname}`,
+
+        folder: "/student-management",
+
+      });
+
+
+      imageUrl = uploadedImage.url;
+
+      imageFileId = uploadedImage.fileId;
+
+
+    }
+
+
+
     const student = await Student.create({
 
       studentName,
+
       age,
+
       department,
+
       email,
+
       skills,
+
+      image: imageUrl,
+
+      imageFileId: imageFileId,
 
       owner: req.user.id,
 
     });
+
 
 
     res.status(201).json({
@@ -51,14 +89,16 @@ const addStudent = async (req, res) => {
 
   } catch (error) {
 
+
     console.error(error);
 
 
     res.status(500).json({
 
-      message: "Server Error",
+      message: error.message,
 
     });
+
 
   }
 
@@ -68,18 +108,132 @@ const addStudent = async (req, res) => {
 
 
 // ==========================
-// Get All Students
+// Get All Students + Search + Filters
 // ==========================
 const getStudents = async (req, res) => {
 
   try {
 
 
-    const students = await Student.find()
+    const {
+      search,
+      searchBy
+    } = req.query;
+
+
+
+    let filter = {};
+
+
+
+    if (search) {
+
+
+      const value = search.trim();
+
+
+
+      switch(searchBy) {
+
+
+        case "studentName":
+
+          filter.studentName = {
+            $regex: value,
+            $options: "i"
+          };
+
+          break;
+
+
+
+        case "email":
+
+          filter.email = {
+            $regex: value,
+            $options: "i"
+          };
+
+          break;
+
+
+
+        case "department":
+
+          filter.department = {
+            $regex: value,
+            $options: "i"
+          };
+
+          break;
+
+
+
+        case "skills":
+
+          filter.skills = {
+            $regex: value,
+            $options: "i"
+          };
+
+          break;
+
+
+
+        case "age":
+
+          filter.age = Number(value);
+
+          break;
+
+
+
+        default:
+
+          filter.$or = [
+
+            {
+              studentName: {
+                $regex: value,
+                $options: "i"
+              }
+            },
+
+            {
+              email: {
+                $regex: value,
+                $options: "i"
+              }
+            },
+
+            {
+              department: {
+                $regex: value,
+                $options: "i"
+              }
+            },
+
+            {
+              skills: {
+                $regex: value,
+                $options: "i"
+              }
+            }
+
+          ];
+
+      }
+
+    }
+
+
+
+    const students = await Student.find(filter)
       .populate(
         "owner",
         "name email"
       );
+
 
 
     res.status(200).json(students);
@@ -131,8 +285,6 @@ const updateStudent = async (req, res) => {
 
 
 
-    // Only owner can update
-
     if (student.owner.toString() !== req.user.id) {
 
 
@@ -154,6 +306,44 @@ const updateStudent = async (req, res) => {
       email,
       skills
     } = req.body;
+
+
+
+
+    // Replace Image If New Image Uploaded
+
+    if (req.file) {
+
+
+      if (student.imageFileId) {
+
+
+        await imagekit.deleteFile(student.imageFileId);
+
+
+      }
+
+
+
+      const uploadedImage = await imagekit.upload({
+
+        file: req.file.buffer,
+
+        fileName: `${Date.now()}-${req.file.originalname}`,
+
+        folder: "/student-management",
+
+      });
+
+
+
+      student.image = uploadedImage.url;
+
+      student.imageFileId = uploadedImage.fileId;
+
+
+    }
+
 
 
 
@@ -191,7 +381,7 @@ const updateStudent = async (req, res) => {
 
     res.status(500).json({
 
-      message: "Server Error",
+      message: error.message,
 
     });
 
@@ -199,7 +389,6 @@ const updateStudent = async (req, res) => {
   }
 
 };
-
 
 
 
@@ -231,9 +420,6 @@ const deleteStudent = async (req, res) => {
 
 
 
-
-    // Only owner can delete
-
     if (student.owner.toString() !== req.user.id) {
 
 
@@ -243,6 +429,16 @@ const deleteStudent = async (req, res) => {
 
       });
 
+
+    }
+
+
+
+    // Delete ImageKit Image
+
+    if (student.imageFileId) {
+
+      await imagekit.deleteFile(student.imageFileId);
 
     }
 
@@ -268,7 +464,7 @@ const deleteStudent = async (req, res) => {
 
     res.status(500).json({
 
-      message: "Server Error",
+      message: error.message,
 
     });
 

@@ -9,6 +9,66 @@
 }
 
 
+/* Search and Filter Area */
+
+.filter-box {
+
+  grid-column: 1 / -1;
+
+  display: flex;
+
+  gap: 15px;
+
+  background: white;
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+
+  margin-bottom: 5px;
+
+}
+
+
+.filter-box input,
+.filter-box select {
+
+  flex: 1;
+
+  padding: 12px 15px;
+
+  border-radius: 8px;
+
+  border: 1px solid #cbd5e1;
+
+  font-size: 15px;
+
+  color: #334155;
+
+  background: white;
+
+  outline: none;
+
+}
+
+
+
+.filter-box input:focus,
+.filter-box select:focus {
+
+  border-color: #2563eb;
+
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+
+}
+
+
+
+
+/* Student Card */
+
 .student-card {
 
   background: white;
@@ -19,7 +79,35 @@
 
   box-shadow: 0 5px 20px rgba(0,0,0,0.08);
 
+  transition: 0.3s ease;
+
 }
+
+.student-image {
+
+  width: 100px;
+
+  height: 100px;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+
+  display: block;
+
+  margin: 0 auto 15px;
+
+  border: 2px solid #e2e8f0;
+
+}
+.student-card:hover {
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+
+}
+
 
 
 .student-card h3 {
@@ -40,6 +128,9 @@
 }
 
 
+
+/* Buttons */
+
 .actions {
 
   display: flex;
@@ -51,6 +142,7 @@
 }
 
 
+
 .edit-btn,
 .delete-btn {
 
@@ -58,13 +150,15 @@
 
   align-items: center;
 
-  gap: 6px;
+  justify-content: center;
+
+  gap: 8px;
 
   border: none;
 
-  padding: 9px 14px;
+  padding: 10px 18px;
 
-  border-radius: 8px;
+  border-radius: 10px;
 
   color: white;
 
@@ -72,38 +166,61 @@
 
   font-size: 14px;
 
+  font-weight: 600;
+
+  transition: 0.3s ease;
+
 }
+
 
 
 .edit-btn {
 
-  background: #2563eb;
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+  );
 
 }
+
 
 
 .edit-btn:hover {
 
-  background: #1d4ed8;
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 15px rgba(37,99,235,0.35);
 
 }
+
 
 
 .delete-btn {
 
-  background: #dc2626;
+  background: linear-gradient(
+    135deg,
+    #ef4444,
+    #b91c1c
+  );
 
 }
+
 
 
 .delete-btn:hover {
 
-  background: #b91c1c;
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 15px rgba(220,38,38,0.35);
 
 }
 
 
-/* Edit area */
+
+
+
+/* Edit Area */
 
 .edit-box {
 
@@ -122,6 +239,7 @@
 }
 
 
+
 .edit-box h3 {
 
   margin-top: 0;
@@ -129,6 +247,7 @@
   color: #1e293b;
 
 }
+
 
 
 .edit-box input {
@@ -144,6 +263,7 @@
   border: 1px solid #cbd5e1;
 
 }
+
 
 
 .edit-box button {
@@ -165,6 +285,7 @@
 }
 
 
+
 .edit-box button:last-child {
 
   background: #64748b;
@@ -172,9 +293,13 @@
 }
 
 
+
+
+
 /* Tablet */
 
 @media (max-width: 1000px) {
+
 
   .student-list {
 
@@ -182,12 +307,17 @@
 
   }
 
+
 }
+
+
+
 
 
 /* Mobile */
 
 @media (max-width: 650px) {
+
 
   .student-list {
 
@@ -195,4 +325,30 @@
 
   }
 
-} 
+
+
+  .filter-box {
+
+    flex-direction: column;
+
+  }
+
+
+
+  .actions {
+
+    flex-direction: column;
+
+  }
+
+
+
+  .edit-btn,
+  .delete-btn {
+
+    width: 100%;
+
+  }
+
+
+}
