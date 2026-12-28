@@ -4,7 +4,7 @@ import api from "../services/api";
 import "../css/StudentForm.css";
 
 
-function StudentForm() {
+function StudentForm({ closeForm }) {
 
 
   const [form, setForm] = useState({
@@ -21,7 +21,10 @@ function StudentForm() {
 
   });
 
-
+setImage(null);
+if (closeForm) {
+  closeForm();
+}
 
   const [image, setImage] = useState(null);
 
