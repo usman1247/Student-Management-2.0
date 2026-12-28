@@ -2,25 +2,37 @@
 
   background: white;
 
-  padding: 25px;
+  padding: 30px;
 
-  border-radius: 12px;
+  border-radius: 16px;
 
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
 
   margin-bottom: 30px;
 
+  width: 100%;
+
+  box-sizing: border-box;
+
 }
+
 
 
 .student-form h2 {
 
   color: #1e293b;
 
-  margin-bottom: 20px;
+  margin: 0 0 25px;
+
+  font-size: 24px;
+
+  font-weight: 700;
 
 }
 
+
+
+/* Form Layout */
 
 .student-form form {
 
@@ -28,16 +40,23 @@
 
   grid-template-columns: repeat(2, 1fr);
 
-  gap: 15px;
+  gap: 18px;
 
 }
 
 
+
+/* Inputs */
+
 .student-form input {
 
-  padding: 12px;
+  width: 100%;
 
-  border-radius: 8px;
+  box-sizing: border-box;
+
+  padding: 13px 15px;
+
+  border-radius: 10px;
 
   border: 1px solid #cbd5e1;
 
@@ -45,58 +64,153 @@
 
   font-size: 15px;
 
+  color: #334155;
+
+  transition: .25s;
+
 }
+
+
+
+.student-form input::placeholder {
+
+  color: #94a3b8;
+
+}
+
 
 
 .student-form input:focus {
 
   border-color: #2563eb;
 
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+
 }
 
+
+
+/* File Input */
+
+.student-form input[type="file"] {
+
+  cursor: pointer;
+
+  background: #f8fafc;
+
+  padding: 10px;
+
+}
+
+
+
+/* Button */
 
 .student-form button {
 
   grid-column: span 2;
 
-  padding: 12px;
+  padding: 13px;
 
   border: none;
 
-  border-radius: 8px;
+  border-radius: 10px;
 
-  background: #2563eb;
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+  );
 
   color: white;
 
   font-size: 16px;
 
+  font-weight: 600;
+
   cursor: pointer;
 
+  transition: .3s;
+
 }
+
 
 
 .student-form button:hover {
 
-  background: #1d4ed8;
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 18px rgba(37,99,235,.35);
 
 }
 
 
-/* Mobile */
 
-@media (max-width: 700px) {
+/* Disabled / Loading */
+
+.student-form button:active {
+
+  transform: scale(.98);
+
+}
+
+
+
+/* ==========================
+   Tablet
+========================== */
+
+@media(max-width:900px){
 
   .student-form form {
 
-    grid-template-columns: 1fr;
+    grid-template-columns:1fr;
 
   }
 
 
   .student-form button {
 
-    grid-column: span 1;
+    grid-column:span 1;
+
+  }
+
+}
+
+
+
+/* ==========================
+   Mobile
+========================== */
+
+@media(max-width:500px){
+
+  .student-form {
+
+    padding:20px;
+
+    border-radius:14px;
+
+  }
+
+
+  .student-form h2 {
+
+    font-size:21px;
+
+  }
+
+
+  .student-form input {
+
+    font-size:14px;
+
+  }
+
+
+  .student-form button {
+
+    font-size:15px;
 
   }
 
