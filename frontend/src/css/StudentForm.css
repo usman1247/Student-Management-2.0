@@ -105,8 +105,11 @@
 
 
 /* Button */
+/* ==========================
+   Buttons
+========================== */
 
-.student-form button {
+.add-student-btn {
 
   grid-column: span 2;
 
@@ -130,13 +133,12 @@
 
   cursor: pointer;
 
-  transition: .3s;
+  transition: .3s ease;
 
 }
 
 
-
-.student-form button:hover {
+.add-student-btn:hover {
 
   transform: translateY(-2px);
 
@@ -146,14 +148,47 @@
 
 
 
-/* Disabled / Loading */
+.cancel-form-btn {
 
-.student-form button:active {
+  grid-column: span 2;
+
+  padding: 12px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #64748b;
+
+  color: white;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: .3s ease;
+
+}
+
+
+.cancel-form-btn:hover {
+
+  background: #475569;
+
+  transform: translateY(-2px);
+
+}
+
+
+
+.add-student-btn:active,
+.cancel-form-btn:active {
 
   transform: scale(.98);
 
 }
-
 
 
 /* ==========================

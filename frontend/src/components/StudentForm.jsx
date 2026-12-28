@@ -21,10 +21,7 @@ function StudentForm({ closeForm }) {
 
   });
 
-setImage(null);
-if (closeForm) {
-  closeForm();
-}
+
 
   const [image, setImage] = useState(null);
 
@@ -113,13 +110,17 @@ if (closeForm) {
 
 
       await api.post(
+
         "/students",
+
         formData,
+
         {
           headers: {
             "Content-Type": "multipart/form-data",
           },
         }
+
       );
 
 
@@ -147,6 +148,14 @@ if (closeForm) {
 
 
       setImage(null);
+
+
+
+      if (closeForm) {
+
+        closeForm();
+
+      }
 
 
 
@@ -178,7 +187,6 @@ if (closeForm) {
 
 
   return (
-
 
     <div className="student-form">
 
@@ -293,7 +301,7 @@ if (closeForm) {
 
           accept="image/*"
 
-          onChange={(e)=>setImage(e.target.files[0])}
+          onChange={(e) => setImage(e.target.files[0])}
 
         />
 
