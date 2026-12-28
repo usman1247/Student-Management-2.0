@@ -108,20 +108,23 @@
 /* ==========================
    Buttons
 ========================== */
+/* ==========================
+   Primary Add Button
+========================== */
 
 .add-student-btn {
 
   grid-column: span 2;
 
-  padding: 13px;
+  padding: 14px 20px;
 
   border: none;
 
-  border-radius: 10px;
+  border-radius: 12px;
 
   background: linear-gradient(
     135deg,
-    #2563eb,
+    #3b82f6,
     #1d4ed8
   );
 
@@ -129,36 +132,66 @@
 
   font-size: 16px;
 
-  font-weight: 600;
+  font-weight: 700;
+
+  letter-spacing: .3px;
 
   cursor: pointer;
 
-  transition: .3s ease;
+  box-shadow: 
+    0 5px 15px rgba(37,99,235,0.25);
+
+  transition: all .3s ease;
 
 }
 
 
 .add-student-btn:hover {
 
-  transform: translateY(-2px);
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #1e40af
+  );
 
-  box-shadow: 0 8px 18px rgba(37,99,235,.35);
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 25px rgba(37,99,235,0.35);
 
 }
 
 
 
+.add-student-btn:active {
+
+  transform: scale(.97);
+
+}
+
+
+
+
+
+/* ==========================
+   Cancel Button
+========================== */
+
 .cancel-form-btn {
 
   grid-column: span 2;
 
-  padding: 12px;
+  padding: 13px 20px;
 
   border: none;
 
-  border-radius: 10px;
+  border-radius: 12px;
 
-  background: #64748b;
+  background: linear-gradient(
+    135deg,
+    #64748b,
+    #475569
+  );
 
   color: white;
 
@@ -168,29 +201,70 @@
 
   cursor: pointer;
 
-  transition: .3s ease;
+  box-shadow:
+    0 5px 15px rgba(71,85,105,0.25);
+
+  transition: all .3s ease;
 
 }
+
 
 
 .cancel-form-btn:hover {
 
-  background: #475569;
+  background: linear-gradient(
+    135deg,
+    #475569,
+    #334155
+  );
 
-  transform: translateY(-2px);
+
+  transform: translateY(-3px);
+
+
+  box-shadow:
+    0 10px 20px rgba(71,85,105,0.35);
 
 }
 
 
 
-.add-student-btn:active,
 .cancel-form-btn:active {
 
-  transform: scale(.98);
+  transform: scale(.97);
 
 }
 
 
+
+
+/* Loading / Disabled */
+
+.add-student-btn:disabled {
+
+  opacity: .7;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+}
+
+
+
+
+/* Mobile */
+
+@media(max-width:900px){
+
+  .add-student-btn,
+  .cancel-form-btn {
+
+    grid-column: span 1;
+
+  }
+
+}
 /* ==========================
    Tablet
 ========================== */
