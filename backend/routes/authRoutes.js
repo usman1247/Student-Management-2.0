@@ -3,7 +3,8 @@ const express = require("express");
 const {
   signup,
   login,
-  updateProfileImage
+  updateProfileImage,
+  updateProfile
 } = require("../controllers/authController");
 
 const upload = require("../middleware/upload");
@@ -34,6 +35,15 @@ router.put(
   authMiddleware,
   upload.single("image"),
   updateProfileImage
+);
+
+
+// Update Complete Profile
+router.put(
+  "/profile",
+  authMiddleware,
+  upload.single("image"),
+  updateProfile
 );
 
 

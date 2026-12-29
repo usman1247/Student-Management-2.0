@@ -3,7 +3,7 @@ import { useState } from "react";
 import Navbar from "../components/Navbar";
 import StudentForm from "../components/StudentForm";
 import StudentCard from "../components/StudentCard";
-
+import "../css/Modal.css";
 import "../css/Dashboard.css";
 
 
@@ -22,9 +22,7 @@ function Dashboard() {
       <Navbar />
 
 
-
       <div className="dashboard-content">
-
 
 
         <h1>
@@ -32,34 +30,51 @@ function Dashboard() {
         </h1>
 
 
-
-
         <button
 
           className="add-student-btn"
 
-          onClick={() => setShowForm(!showForm)}
+          onClick={() => setShowForm(true)}
 
         >
 
-          {showForm ? "Close Form" : "+ Add Student"}
+          + Add Student
 
         </button>
 
 
 
-
-
         {showForm && (
 
-          <StudentForm
-            closeForm={() => setShowForm(false)}
-          />
+          <div className="modal-overlay">
+
+            <div className="student-modal">
+
+
+              <button
+
+                className="close-modal"
+
+                onClick={() => setShowForm(false)}
+
+              >
+                ✕
+              </button>
+
+
+
+              <StudentForm
+
+                closeForm={() => setShowForm(false)}
+
+              />
+
+
+            </div>
+
+          </div>
 
         )}
-
-
-
 
 
 
@@ -72,9 +87,7 @@ function Dashboard() {
         <StudentCard />
 
 
-
       </div>
-
 
 
     </div>

@@ -1,0 +1,144 @@
+.edit-student-modal {
+
+  width:550px;
+
+  max-width:90%;
+
+  background:white;
+
+  padding:30px;
+
+  border-radius:16px;
+
+  box-shadow:
+  0 20px 40px rgba(0,0,0,.25);
+
+}
+
+
+.edit-title {
+
+  color:#1e293b;
+
+  font-size:24px;
+
+  font-weight:700;
+
+  margin-bottom:25px;
+
+}
+
+
+
+.edit-input {
+
+  width:100%;
+
+  padding:13px 15px;
+
+  margin-bottom:15px;
+
+  border-radius:10px;
+
+  border:1px solid #cbd5e1;
+
+  outline:none;
+
+  font-size:15px;
+
+  box-sizing:border-box;
+
+}
+
+
+
+.edit-input:focus {
+
+  border-color:#2563eb;
+
+  box-shadow:
+
+  0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+
+
+.edit-save-btn,
+.edit-cancel-btn {
+
+
+  padding:12px 25px;
+
+  border:none;
+
+  border-radius:10px;
+
+  color:white;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  margin-right:10px;
+
+  transition:.3s;
+
+}
+
+
+
+.edit-save-btn {
+
+  background:linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+  );
+
+}
+
+
+
+.edit-cancel-btn {
+
+  background:linear-gradient(
+    135deg,
+    #64748b,
+    #475569
+  );
+
+}
+
+
+
+.edit-save-btn:hover,
+.edit-cancel-btn:hover {
+
+  transform:translateY(-2px);
+
+}
+
+
+
+@media(max-width:600px){
+
+  .edit-student-modal {
+
+    width:100%;
+
+    padding:20px;
+
+  }
+
+
+  .edit-save-btn,
+  .edit-cancel-btn {
+
+    width:100%;
+
+    margin:5px 0;
+
+  }
+
+}

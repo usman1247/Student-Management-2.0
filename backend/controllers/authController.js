@@ -58,9 +58,11 @@ const signup = async (req, res) => {
 
         file: req.file.buffer,
 
-        fileName: `${Date.now()}-${req.file.originalname}`,
+        fileName:
+          `${Date.now()}-${req.file.originalname}`,
 
-        folder: "/student-management/profile",
+        folder:
+          "/student-management/profile",
 
       });
 
@@ -69,7 +71,6 @@ const signup = async (req, res) => {
       profileImage = uploadResponse.url;
 
       profileImageFileId = uploadResponse.fileId;
-
 
     }
 
@@ -204,7 +205,7 @@ const login = async (req, res) => {
       process.env.JWT_SECRET,
 
       {
-        expiresIn: "7d",
+        expiresIn:"7d",
       }
 
     );
@@ -213,28 +214,28 @@ const login = async (req, res) => {
 
     res.status(200).json({
 
-      message: "Login successful",
+      message:"Login successful",
 
       token,
 
 
-      user: {
+      user:{
 
-        id: user._id,
+        id:user._id,
 
-        name: user.name,
+        name:user.name,
 
-        email: user.email,
+        email:user.email,
 
-        profileImage: user.profileImage,
+        profileImage:user.profileImage,
 
-      },
+      }
 
     });
 
 
 
-  } catch (error) {
+  } catch(error) {
 
 
     console.error(error);
@@ -242,7 +243,7 @@ const login = async (req, res) => {
 
     res.status(500).json({
 
-      message: error.message,
+      message:error.message,
 
     });
 
@@ -256,23 +257,23 @@ const login = async (req, res) => {
 
 
 // ==========================
-// Update Profile Image
+// Update Profile Image Only
 // ==========================
-const updateProfileImage = async (req, res) => {
+const updateProfileImage = async (req,res)=>{
 
 
-  try {
+  try{
 
 
     const user = await User.findById(req.user.id);
 
 
 
-    if (!user) {
+    if(!user){
 
       return res.status(404).json({
 
-        message: "User not found",
+        message:"User not found"
 
       });
 
@@ -280,11 +281,11 @@ const updateProfileImage = async (req, res) => {
 
 
 
-    if (!req.file) {
+    if(!req.file){
 
       return res.status(400).json({
 
-        message: "Please select an image",
+        message:"Please select an image"
 
       });
 
@@ -293,9 +294,7 @@ const updateProfileImage = async (req, res) => {
 
 
 
-    // Delete old ImageKit image
-
-    if (user.profileImageFileId) {
+    if(user.profileImageFileId){
 
       await imagekit.deleteFile(
         user.profileImageFileId
@@ -306,24 +305,28 @@ const updateProfileImage = async (req, res) => {
 
 
 
-
     const uploadResponse = await imagekit.upload({
 
-      file: req.file.buffer,
+      file:req.file.buffer,
 
-      fileName: `${Date.now()}-${req.file.originalname}`,
+      fileName:
+      `${Date.now()}-${req.file.originalname}`,
 
-      folder: "/student-management/profile",
+      folder:
+      "/student-management/profile",
 
     });
 
 
 
 
+    user.profileImage =
+    uploadResponse.url;
 
-    user.profileImage = uploadResponse.url;
 
-    user.profileImageFileId = uploadResponse.fileId;
+
+    user.profileImageFileId =
+    uploadResponse.fileId;
 
 
 
@@ -332,28 +335,27 @@ const updateProfileImage = async (req, res) => {
 
 
 
-
     res.status(200).json({
 
-      message: "Profile image updated successfully",
+      message:"Profile image updated successfully",
 
-      user: {
+      user:{
 
-        id: user._id,
+        id:user._id,
 
-        name: user.name,
+        name:user.name,
 
-        email: user.email,
+        email:user.email,
 
-        profileImage: user.profileImage,
+        profileImage:user.profileImage,
 
-      },
+      }
 
     });
 
 
 
-  } catch (error) {
+  }catch(error){
 
 
     console.error(error);
@@ -361,12 +363,175 @@ const updateProfileImage = async (req, res) => {
 
     res.status(500).json({
 
-      message: error.message,
+      message:error.message
 
     });
 
 
   }
+
+
+};
+
+
+
+
+
+
+// ==========================
+// Update Complete Profile
+// ==========================
+const updateProfile = async(req,res)=>{
+
+
+  try{
+
+
+    const user = await User.findById(req.user.id);
+
+
+
+    if(!user){
+
+      return res.status(404).json({
+
+        message:"User not found"
+
+      });
+
+    }
+
+
+
+
+    const {
+      name,
+      email,
+      password
+    } = req.body;
+
+
+
+
+
+    if(name){
+
+      user.name = name;
+
+    }
+
+
+
+
+    if(email){
+
+      user.email = email;
+
+    }
+
+
+
+
+
+    if(password){
+
+      user.password =
+      await bcrypt.hash(password,10);
+
+    }
+
+
+
+
+
+    // Update image if selected
+
+    if(req.file){
+
+
+
+      if(user.profileImageFileId){
+
+        await imagekit.deleteFile(
+          user.profileImageFileId
+        );
+
+      }
+
+
+
+
+      const uploadResponse =
+      await imagekit.upload({
+
+        file:req.file.buffer,
+
+        fileName:
+        `${Date.now()}-${req.file.originalname}`,
+
+        folder:
+        "/student-management/profile",
+
+      });
+
+
+
+
+      user.profileImage =
+      uploadResponse.url;
+
+
+
+      user.profileImageFileId =
+      uploadResponse.fileId;
+
+
+    }
+
+
+
+
+
+    await user.save();
+
+
+
+
+    res.status(200).json({
+
+      message:"Profile updated successfully",
+
+      user:{
+
+        id:user._id,
+
+        name:user.name,
+
+        email:user.email,
+
+        profileImage:user.profileImage,
+
+      }
+
+    });
+
+
+
+  }catch(error){
+
+
+    console.error(error);
+
+
+    res.status(500).json({
+
+      message:error.message
+
+    });
+
+
+  }
+
 
 };
 
@@ -381,5 +546,7 @@ module.exports = {
   login,
 
   updateProfileImage,
+
+  updateProfile,
 
 };

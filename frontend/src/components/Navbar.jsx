@@ -143,36 +143,19 @@ function Navbar() {
 
 
 
-            <button
+           <button
 
-              className="profile-edit"
+  className="profile-edit"
 
-              onClick={() =>
-                fileInputRef.current.click()
-              }
+  onClick={() =>
+    navigate("/edit-profile")
+  }
 
-            >
+>
 
-              <FaPen />
+  <FaPen />
 
-            </button>
-
-
-
-            <input
-
-              ref={fileInputRef}
-
-              type="file"
-
-              accept="image/*"
-
-              hidden
-
-              onChange={handleImageChange}
-
-            />
-
+</button>
 
           </div>
 

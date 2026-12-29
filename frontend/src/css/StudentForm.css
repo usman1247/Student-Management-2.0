@@ -8,11 +8,9 @@
 
   box-shadow: 0 6px 20px rgba(0,0,0,0.08);
 
-  margin-bottom: 30px;
+  width:100%;
 
-  width: 100%;
-
-  box-sizing: border-box;
+  box-sizing:border-box;
 
 }
 
@@ -20,53 +18,61 @@
 
 .student-form h2 {
 
-  color: #1e293b;
+  color:#1e293b;
 
-  margin: 0 0 25px;
+  margin:0 0 25px;
 
-  font-size: 24px;
+  font-size:24px;
 
-  font-weight: 700;
+  font-weight:700;
+
+  text-align:center;
 
 }
 
 
 
-/* Form Layout */
+/* ==========================
+   Form Layout
+========================== */
+
 
 .student-form form {
 
-  display: grid;
+  display:grid;
 
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns:repeat(2,1fr);
 
-  gap: 18px;
+  gap:18px;
 
 }
 
 
 
-/* Inputs */
+/* ==========================
+   Inputs
+========================== */
+
 
 .student-form input {
 
-  width: 100%;
+  width:100%;
 
-  box-sizing: border-box;
+  box-sizing:border-box;
 
-  padding: 13px 15px;
+  padding:13px 15px;
 
-  border-radius: 10px;
+  border-radius:10px;
 
-  border: 1px solid #cbd5e1;
+  border:1px solid #cbd5e1;
 
-  outline: none;
+  outline:none;
 
-  font-size: 15px;
+  font-size:15px;
 
-  color: #334155;
+  color:#334155;
 
-  transition: .25s;
+  transition:.25s;
 
 }
 
@@ -74,7 +80,7 @@
 
 .student-form input::placeholder {
 
-  color: #94a3b8;
+  color:#94a3b8;
 
 }
 
@@ -82,9 +88,11 @@
 
 .student-form input:focus {
 
-  border-color: #2563eb;
+  border-color:#2563eb;
 
-  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+  box-shadow:
+
+  0 0 0 3px rgba(37,99,235,.15);
 
 }
 
@@ -92,119 +100,140 @@
 
 /* File Input */
 
+
 .student-form input[type="file"] {
 
-  cursor: pointer;
+  cursor:pointer;
 
-  background: #f8fafc;
+  background:#f8fafc;
 
-  padding: 10px;
+  padding:10px;
 
 }
 
 
 
-/* Button */
+
+
 /* ==========================
    Buttons
 ========================== */
-/* ==========================
-   Primary Add Button
-========================== */
 
-.add-student-btn {
 
-  grid-column: span 2;
+.student-form button {
 
-  padding: 14px 20px;
 
-  border: none;
+  padding:14px 20px;
 
-  border-radius: 12px;
+  border:none;
 
-  background: linear-gradient(
+  border-radius:12px;
+
+  font-size:16px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:.3s ease;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  gap:8px;
+
+
+}
+
+
+
+/* Submit Button */
+
+
+.student-form button[type="submit"] {
+
+
+  grid-column:span 2;
+
+
+  background:linear-gradient(
     135deg,
     #3b82f6,
     #1d4ed8
   );
 
-  color: white;
 
-  font-size: 16px;
+  color:white;
 
-  font-weight: 700;
 
-  letter-spacing: .3px;
+  box-shadow:
 
-  cursor: pointer;
+  0 6px 18px rgba(37,99,235,.25);
 
-  box-shadow: 
-    0 5px 15px rgba(37,99,235,0.25);
-
-  transition: all .3s ease;
 
 }
 
 
-.add-student-btn:hover {
 
-  background: linear-gradient(
+.student-form button[type="submit"]:hover {
+
+
+  background:linear-gradient(
     135deg,
     #2563eb,
     #1e40af
   );
 
-  transform: translateY(-3px);
+
+  transform:translateY(-3px);
+
 
   box-shadow:
-    0 10px 25px rgba(37,99,235,0.35);
+
+  0 12px 25px rgba(37,99,235,.35);
+
 
 }
 
 
 
-.add-student-btn:active {
+.student-form button[type="submit"]:active {
 
-  transform: scale(.97);
+
+  transform:scale(.97);
+
 
 }
 
 
 
 
+/* Cancel Button */
 
-/* ==========================
-   Cancel Button
-========================== */
 
 .cancel-form-btn {
 
-  grid-column: span 2;
 
-  padding: 13px 20px;
+  grid-column:span 2;
 
-  border: none;
 
-  border-radius: 12px;
-
-  background: linear-gradient(
+  background:linear-gradient(
     135deg,
     #64748b,
     #475569
   );
 
-  color: white;
 
-  font-size: 15px;
+  color:white;
 
-  font-weight: 600;
-
-  cursor: pointer;
 
   box-shadow:
-    0 5px 15px rgba(71,85,105,0.25);
 
-  transition: all .3s ease;
+  0 6px 18px rgba(71,85,105,.25);
+
 
 }
 
@@ -212,18 +241,21 @@
 
 .cancel-form-btn:hover {
 
-  background: linear-gradient(
+
+  background:linear-gradient(
     135deg,
     #475569,
     #334155
   );
 
 
-  transform: translateY(-3px);
+  transform:translateY(-3px);
 
 
   box-shadow:
-    0 10px 20px rgba(71,85,105,0.35);
+
+  0 12px 25px rgba(71,85,105,.35);
+
 
 }
 
@@ -231,60 +263,64 @@
 
 .cancel-form-btn:active {
 
-  transform: scale(.97);
+
+  transform:scale(.97);
+
 
 }
 
 
 
 
-/* Loading / Disabled */
+/* Loading */
 
-.add-student-btn:disabled {
 
-  opacity: .7;
+.student-form button:disabled {
 
-  cursor: not-allowed;
 
-  transform: none;
+  opacity:.7;
+
+  cursor:not-allowed;
+
+  transform:none;
+
 
 }
 
 
 
 
-/* Mobile */
 
-@media(max-width:900px){
-
-  .add-student-btn,
-  .cancel-form-btn {
-
-    grid-column: span 1;
-
-  }
-
-}
 /* ==========================
    Tablet
 ========================== */
 
+
 @media(max-width:900px){
+
 
   .student-form form {
 
+
     grid-template-columns:1fr;
 
+
   }
+
 
 
   .student-form button {
 
+
     grid-column:span 1;
+
 
   }
 
+
 }
+
+
 
 
 
@@ -292,35 +328,58 @@
    Mobile
 ========================== */
 
+
 @media(max-width:500px){
 
+
   .student-form {
+
 
     padding:20px;
 
     border-radius:14px;
 
+
   }
+
 
 
   .student-form h2 {
 
+
     font-size:21px;
 
+
+    margin-bottom:20px;
+
+
   }
+
 
 
   .student-form input {
 
+
+    padding:12px;
+
     font-size:14px;
 
+
   }
+
 
 
   .student-form button {
 
+
+    width:100%;
+
+    padding:13px;
+
     font-size:15px;
 
+
   }
+
 
 }

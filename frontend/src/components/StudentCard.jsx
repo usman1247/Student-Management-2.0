@@ -3,8 +3,8 @@ import { FaEdit, FaTrash } from "react-icons/fa";
 
 import api from "../services/api";
 import "../css/StudentCard.css";
-
-
+import "../css/EditStudent.css";
+import "../css/Modal.css";
 function StudentCard() {
 
 
@@ -246,165 +246,228 @@ function StudentCard() {
 
 
 
+{editingStudent && (
 
+  <div className="modal-overlay">
 
 
-      {editingStudent && (
+    <div className="edit-student-modal">
 
-        <div className="edit-box">
 
+      <button
 
-          <h3>Edit Student</h3>
+        className="close-modal"
 
+        onClick={() => {
 
+          setEditingStudent(null);
 
-          <input
+          setEditImage(null);
 
-            value={editingStudent.studentName}
+        }}
 
-            onChange={(e)=>
+      >
 
-              setEditingStudent({
+        ✕
 
-                ...editingStudent,
+      </button>
 
-                studentName:e.target.value
 
-              })
 
-            }
 
-          />
+      <h2 className="edit-title">
+        Edit Student
+      </h2>
 
 
 
-          <input
 
-            type="number"
 
-            value={editingStudent.age}
+      <input
 
-            onChange={(e)=>
+        className="edit-input"
 
-              setEditingStudent({
+        value={editingStudent.studentName}
 
-                ...editingStudent,
+        onChange={(e)=>
 
-                age:e.target.value
+          setEditingStudent({
 
-              })
+            ...editingStudent,
 
-            }
+            studentName:e.target.value
 
-          />
+          })
 
+        }
 
+      />
 
-          <input
 
-            value={editingStudent.department}
 
-            onChange={(e)=>
 
-              setEditingStudent({
 
-                ...editingStudent,
+      <input
 
-                department:e.target.value
+        className="edit-input"
 
-              })
+        type="number"
 
-            }
+        value={editingStudent.age}
 
-          />
+        onChange={(e)=>
 
+          setEditingStudent({
 
+            ...editingStudent,
 
-          <input
+            age:e.target.value
 
-            value={editingStudent.email}
+          })
 
-            onChange={(e)=>
+        }
 
-              setEditingStudent({
+      />
 
-                ...editingStudent,
 
-                email:e.target.value
 
-              })
 
-            }
 
-          />
+      <input
 
+        className="edit-input"
 
+        value={editingStudent.department}
 
-          <input
+        onChange={(e)=>
 
-            value={editingStudent.skills || ""}
+          setEditingStudent({
 
-            onChange={(e)=>
+            ...editingStudent,
 
-              setEditingStudent({
+            department:e.target.value
 
-                ...editingStudent,
+          })
 
-                skills:e.target.value
+        }
 
-              })
+      />
 
-            }
 
-          />
 
 
 
-          <input
+      <input
 
-            type="file"
+        className="edit-input"
 
-            accept="image/*"
+        value={editingStudent.email}
 
-            onChange={(e)=>
+        onChange={(e)=>
 
-              setEditImage(e.target.files[0])
+          setEditingStudent({
 
-            }
+            ...editingStudent,
 
-          />
+            email:e.target.value
 
+          })
 
+        }
 
-          <button onClick={updateStudent}>
+      />
 
-            Save
 
-          </button>
 
 
 
-          <button
+      <input
 
-            onClick={() => {
+        className="edit-input"
 
-              setEditingStudent(null);
+        value={editingStudent.skills || ""}
 
-              setEditImage(null);
+        onChange={(e)=>
 
-            }}
+          setEditingStudent({
 
-          >
+            ...editingStudent,
 
-            Cancel
+            skills:e.target.value
 
-          </button>
+          })
 
+        }
 
-        </div>
+      />
 
-      )}
 
+
+
+
+      <input
+
+        className="edit-input"
+
+        type="file"
+
+        accept="image/*"
+
+        onChange={(e)=>
+
+          setEditImage(e.target.files[0])
+
+        }
+
+      />
+
+
+
+
+
+
+      <button
+
+        className="edit-save-btn"
+
+        onClick={updateStudent}
+
+      >
+
+        Save
+
+      </button>
+
+
+
+
+
+      <button
+
+        className="edit-cancel-btn"
+
+        onClick={() => {
+
+          setEditingStudent(null);
+
+          setEditImage(null);
+
+        }}
+
+      >
+
+        Cancel
+
+      </button>
+
+
+
+    </div>
+
+
+  </div>
+
+)}
 
 
 
