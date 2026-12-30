@@ -2,7 +2,7 @@
 
   width: 100%;
 
-  background: #1e293b;
+ background:linear-gradient(135deg,#334155,#2563eb);
 
   color: white;
 
@@ -20,8 +20,23 @@
 
 }
 
+.navbar-logo {
 
+  width:70px;
 
+  height:70px;
+
+  object-fit:cover;
+
+  border-radius:50%;
+
+  border:3px solid white;
+
+  padding:5px;
+
+  background:white;
+
+}
 .logo h2 {
 
   margin: 0;
@@ -160,9 +175,9 @@
 
 .username {
 
-  color: #e2e8f0;
+  color: #ffffff;
 
-  font-size: 15px;
+  font-size: 20px;
 
   font-weight: 500;
 

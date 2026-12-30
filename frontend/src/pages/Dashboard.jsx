@@ -26,7 +26,7 @@ function Dashboard() {
 
 
         <h1>
-          Welcome, {user?.name} 👋
+         Student Management Dashboard
         </h1>
 
 

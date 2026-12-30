@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaSignOutAlt, FaPen } from "react-icons/fa";
-
+import logo from "../assets/Portal Logo/Dashboard Logo.jpg";
 import api from "../services/api";
 import "../css/Navbar.css";
 
@@ -99,11 +99,13 @@ function Navbar() {
 
       <div className="logo">
 
-        <h2>
-          Student Management
-        </h2>
+  <img 
+    src={logo}
+    alt="Student Portal Logo"
+    className="navbar-logo"
+  />
 
-      </div>
+</div>
 
 
 
@@ -165,7 +167,7 @@ function Navbar() {
 
           <span className="username">
 
-            Welcome, {user?.name}
+             {user?.name}
 
           </span>
 

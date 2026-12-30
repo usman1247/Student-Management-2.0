@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaEnvelope, FaLock } from "react-icons/fa";
-
+import logo from "../assets/Portal Logo/Logo.jpeg";
 import api from "../services/api";
 import "../css/Login.css";
 
@@ -42,13 +42,17 @@ function Login() {
   };
 
   return (
+    
     <div className="login-container">
 
       <div className="login-card">
+<img 
+  src={logo} 
+  alt="Student Portal Logo"
+  className="portal-logo"
+/>
 
-        <h1>Student Management</h1>
-
-        <p>Login to continue</p>
+     
 
         <form onSubmit={handleSubmit}>
 
