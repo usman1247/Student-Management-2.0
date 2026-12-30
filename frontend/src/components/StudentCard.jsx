@@ -14,7 +14,7 @@ function StudentCard() {
 
   const [editImage, setEditImage] = useState(null);
 
-
+const [viewImage, setViewImage] = useState(null);
   const [search, setSearch] = useState("");
 
   const [searchBy, setSearchBy] = useState("all");
@@ -499,16 +499,21 @@ function StudentCard() {
 
               <img
 
-                src={
-                  student.image ||
-                  "https://via.placeholder.com/100"
-                }
+  src={
+    student.image ||
+    "https://via.placeholder.com/100"
+  }
 
-                alt={student.studentName}
+  alt={student.studentName}
 
-                className="student-image"
+  className="student-image"
 
-              />
+  onClick={() => setViewImage(
+    student.image ||
+    "https://via.placeholder.com/100"
+  )}
+
+/>
 
 
 
@@ -620,7 +625,57 @@ function StudentCard() {
 
 
 
+{viewImage && (
 
+  <div
+
+    className="image-modal"
+
+    onClick={() => setViewImage(null)}
+
+  >
+
+
+    <div
+
+      className="image-box"
+
+      onClick={(e)=>e.stopPropagation()}
+
+    >
+
+
+      <button
+
+        className="close-image"
+
+        onClick={() => setViewImage(null)}
+
+      >
+
+        ×
+
+      </button>
+
+
+
+      <img
+
+        src={viewImage}
+
+        alt="Student Preview"
+
+        className="large-profile-image"
+
+      />
+
+
+    </div>
+
+
+  </div>
+
+)}
 
     </div>
 

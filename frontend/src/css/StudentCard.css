@@ -208,7 +208,100 @@
 }
 
 
+.student-image {
 
+  cursor:pointer;
+
+  transition:0.2s;
+
+}
+
+
+.student-image:hover {
+
+  transform:scale(1.05);
+
+}
+
+
+
+/* Image Preview */
+
+.image-modal {
+
+  position:fixed;
+
+  inset:0;
+
+  background:rgba(0,0,0,0.75);
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  z-index:9999;
+
+}
+
+
+.image-box {
+
+  position:relative;
+
+  max-width:90vw;
+
+  max-height:90vh;
+
+}
+
+
+
+.large-profile-image {
+
+  max-width:80vw;
+
+  max-height:80vh;
+
+  object-fit:contain;
+
+}
+
+
+
+.close-image {
+
+  position:absolute;
+
+  top:-15px;
+
+  right:-15px;
+
+  width:35px;
+
+  height:35px;
+
+  border-radius:50%;
+
+  border:none;
+
+  background:rgba(0,0,0,0.7);
+
+  color:white;
+
+  font-size:24px;
+
+  cursor:pointer;
+
+}
+
+
+.close-image:hover {
+
+  background:#dc2626;
+
+}
 
 
 /* Student Details */

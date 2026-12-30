@@ -316,51 +316,59 @@
 
 }
 
-
-
 .large-profile-image {
 
-  width:320px;
+  max-width: 70vw;
+  max-height: 70vh;
 
-  height:320px;
+  object-fit: contain;
 
-  object-fit:cover;
+  border: none;
 
-  border-radius:50%;
-
-  border:5px solid white;
+  border-radius: 0;
 
 }
-
-
 
 .close-image {
 
   position:absolute;
 
-  top:-15px;
+  top:15px;
+  right:15px;
 
-  right:-15px;
-
-  width:40px;
-
-  height:40px;
+  width:35px;
+  height:35px;
 
   border-radius:50%;
 
   border:none;
 
-  background:#dc2626;
+  background:rgba(0,0,0,0.6);
 
   color:white;
 
-  font-size:28px;
+  font-size:24px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
 
   cursor:pointer;
+
+  transition:0.2s;
 
 }
 
 
+.close-image:hover {
+
+  background:#dc2626;
+
+  transform:scale(1.1);
+
+}
 
 /* =========================
    TABLET
