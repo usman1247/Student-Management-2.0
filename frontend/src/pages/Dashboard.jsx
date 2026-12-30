@@ -26,7 +26,7 @@ function Dashboard() {
 
 
         <h1>
-         Student Management Dashboard
+        Dashboard
         </h1>
 
 

@@ -1,356 +1,210 @@
 .navbar {
-
   width: 100%;
-
- background:linear-gradient(135deg,#334155,#2563eb);
-
+  background: linear-gradient(135deg, #334155, #2563eb);
   color: white;
-
   display: flex;
-
   justify-content: space-between;
-
   align-items: center;
-
   padding: 15px 30px;
-
   box-sizing: border-box;
-
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
 
+/* Logo + Title */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
 .navbar-logo {
-
-  width:70px;
-
-  height:70px;
-
-  object-fit:cover;
-
-  border-radius:50%;
-
-  border:3px solid white;
-
-  padding:5px;
-
-  background:white;
-
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid white;
+  padding: 5px;
+  background: white;
 }
-.logo h2 {
 
+.navbar h1 {
   margin: 0;
-
-  font-size: 1.4rem;
-
+  color: white;
+  font-size: 24px;
   font-weight: 700;
-
-  letter-spacing: 0.5px;
-
+  letter-spacing: -0.3px;
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  white-space: nowrap;
 }
-
 
 
 /* Right Side */
 
 .nav-right {
-
   display: flex;
-
   align-items: center;
-
   gap: 20px;
-
 }
-
 
 
 .user-info {
-
   display: flex;
-
   align-items: center;
-
   gap: 12px;
-
 }
-
 
 
 /* Profile */
 
 .profile-wrapper {
-
   position: relative;
-
   width: 50px;
-
   height: 50px;
-
 }
-
 
 
 .profile-image,
-
 .default-profile {
-
   width: 50px;
-
   height: 50px;
-
   border-radius: 50%;
-
   object-fit: cover;
-
   border: 2px solid white;
-
 }
-
 
 
 .default-profile {
-
   background: #475569;
-
   display: flex;
-
   justify-content: center;
-
   align-items: center;
-
   font-size: 18px;
-
   font-weight: bold;
-
 }
-
 
 
 .profile-edit {
-
   position: absolute;
-
   bottom: -2px;
-
   right: -2px;
-
   width: 22px;
-
   height: 22px;
-
   border: none;
-
   border-radius: 50%;
-
   background: #2563eb;
-
   color: white;
-
   display: flex;
-
   justify-content: center;
-
   align-items: center;
-
   cursor: pointer;
-
-  transition: 0.3s;
-
 }
-
 
 
 .profile-edit:hover {
-
   background: #1d4ed8;
-
   transform: scale(1.08);
-
 }
-
 
 
 /* Username */
 
 .username {
-
-  color: #ffffff;
-
+  color: white;
   font-size: 20px;
-
   font-weight: 500;
-
   white-space: nowrap;
-
 }
 
 
-
-/* Logout Button */
+/* Logout */
 
 .logout-btn {
-
   display: flex;
-
   align-items: center;
-
   gap: 8px;
-
   padding: 10px 18px;
-
   border: none;
-
   border-radius: 8px;
-
   background: #dc2626;
-
   color: white;
-
   cursor: pointer;
-
   font-size: 14px;
-
   font-weight: 600;
-
-  transition: 0.3s;
-
 }
-
 
 
 .logout-btn:hover {
-
   background: #b91c1c;
-
   transform: translateY(-2px);
-
 }
 
 
-
-/* ==========================
-   Tablet
-========================== */
+/* Tablet */
 
 @media (max-width: 768px) {
 
   .navbar {
-
     padding: 15px 20px;
-
   }
 
 }
 
 
-
-/* ==========================
-   Mobile
-========================== */
+/* Mobile */
 
 @media (max-width: 600px) {
 
   .navbar {
-
     flex-direction: column;
-
-    align-items: center;
-
-    text-align: center;
-
     gap: 18px;
-
     padding: 20px 15px;
-
   }
 
+
+  .logo {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
 
 
   .nav-right {
-
     width: 100%;
-
     flex-direction: column;
-
-    gap: 15px;
-
   }
-
 
 
   .user-info {
-
     flex-direction: column;
-
-    gap: 10px;
-
   }
-
-
-
-  .username {
-
-    white-space: normal;
-
-    word-break: break-word;
-
-  }
-
 
 
   .logout-btn {
-
     width: 100%;
-
     justify-content: center;
-
   }
 
 }
 
 
-
-/* ==========================
-   Small Phones
-========================== */
+/* Small Phones */
 
 @media (max-width: 400px) {
 
-  .logo h2 {
-
-    font-size: 1.2rem;
-
+  .navbar-logo {
+    width: 55px;
+    height: 55px;
   }
 
 
-
-  .profile-wrapper {
-
-    width: 45px;
-
-    height: 45px;
-
+  .navbar h1 {
+    font-size: 20px;
   }
-
-
-
-  .profile-image,
-
-  .default-profile {
-
-    width: 45px;
-
-    height: 45px;
-
-  }
-
 
 
   .username {
-
     font-size: 14px;
-
   }
 
 }

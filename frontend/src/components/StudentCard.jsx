@@ -543,7 +543,7 @@ function StudentCard() {
 
 
               <p>
-                Created by: {student.owner?.name}
+                Managed BY: {student.owner?.name}
               </p>
 
 

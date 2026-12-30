@@ -1,14 +1,51 @@
+/* ==========================
+   Student List Design System
+========================== */
+
+:root {
+
+  --primary:#2563eb;
+  --primary-dark:#1d4ed8;
+
+  --danger:#ef4444;
+  --danger-dark:#b91c1c;
+
+  --text-dark:#1e293b;
+  --text:#475569;
+  --border:#e2e8f0;
+
+  --card-radius:16px;
+
+  --font-main:
+  "Inter",
+  "Segoe UI",
+  Roboto,
+  Helvetica,
+  Arial,
+  sans-serif;
+
+}
+
+
+
+
+
 .student-list {
 
   display:grid;
 
-  grid-template-columns:repeat(3,minmax(280px,1fr));
+  grid-template-columns:
+  repeat(3,minmax(280px,1fr));
 
   gap:25px;
 
   align-items:start;
 
+  font-family:var(--font-main);
+
 }
+
+
 
 
 
@@ -27,11 +64,12 @@
 
   background:white;
 
-  padding:20px;
+  padding:22px;
 
-  border-radius:14px;
+  border-radius:var(--card-radius);
 
-  box-shadow:0 5px 18px rgba(0,0,0,.08);
+  box-shadow:
+  0 5px 18px rgba(0,0,0,.08);
 
 }
 
@@ -40,27 +78,31 @@
 .filter-box input,
 .filter-box select {
 
-
   flex:1;
 
-
-  padding:13px 15px;
-
+  padding:13px 16px;
 
   border-radius:10px;
 
-
-  border:1px solid #d6dce5;
-
+  border:1px solid var(--border);
 
   outline:none;
 
+  font-family:inherit;
 
   font-size:15px;
 
+  color:var(--text-dark);
 
   transition:.25s;
 
+}
+
+
+
+.filter-box input::placeholder {
+
+  color:#94a3b8;
 
 }
 
@@ -69,14 +111,10 @@
 .filter-box input:focus,
 .filter-box select:focus {
 
-
-  border-color:#2563eb;
-
+  border-color:var(--primary);
 
   box-shadow:
-
   0 0 0 3px rgba(37,99,235,.15);
-
 
 }
 
@@ -91,38 +129,26 @@
 
 .student-card {
 
-
   background:white;
 
-
-  border-radius:16px;
-
+  border-radius:var(--card-radius);
 
   padding:25px;
 
-
   text-align:center;
-
 
   display:flex;
 
-
   flex-direction:column;
-
 
   justify-content:space-between;
 
-
   min-height:430px;
 
-
   box-shadow:
-
   0 6px 18px rgba(0,0,0,.08);
 
-
   transition:.3s ease;
-
 
 }
 
@@ -130,14 +156,10 @@
 
 .student-card:hover {
 
-
   transform:translateY(-5px);
 
-
   box-shadow:
-
-  0 12px 28px rgba(0,0,0,.12);
-
+  0 15px 30px rgba(0,0,0,.12);
 
 }
 
@@ -145,71 +167,64 @@
 
 
 
-/* Image */
+/* Student Image */
 
 
 .student-image {
 
-
   width:110px;
-
 
   height:110px;
 
-
   border-radius:50%;
-
 
   object-fit:cover;
 
-
   margin:0 auto 18px;
 
-
-  border:4px solid #edf2f7;
-
-
-  box-shadow:
-
-  0 4px 15px rgba(0,0,0,.12);
-
+  border:4px solid #f1f5f9;
 
 }
 
 
 
+
+
+/* Student Name */
 
 
 .student-card h3 {
 
+  margin:0 0 15px;
 
-  margin-bottom:15px;
+  color:var(--text-dark);
 
+  font-size:23px;
 
-  color:#1e293b;
+  font-weight:630;
 
-
-  font-size:22px;
-
+  letter-spacing:-0.3px;
 
 }
 
 
 
+
+
+/* Student Details */
+
+
 .student-card p {
 
+  margin:3px 0;
 
-  margin:7px 0;
+  color:var(--text);
 
+  font-size:20px;
 
-  color:#475569;
+  font-weight:550;
 
-
-  line-height:1.5;
-
-
-  word-break:break-word;
-
+  line-height:1;
 
 }
 
@@ -218,21 +233,17 @@
 
 
 /* ==========================
-   Action Buttons
+   Buttons
 ========================== */
 
 
 .actions {
 
-
   display:flex;
-
 
   gap:12px;
 
-
-  margin-top:20px;
-
+  margin-top:22px;
 
 }
 
@@ -241,119 +252,77 @@
 .edit-btn,
 .delete-btn {
 
-
   flex:1;
-
 
   display:flex;
 
-
   justify-content:center;
-
 
   align-items:center;
 
-
   gap:8px;
-
 
   border:none;
 
-
   border-radius:10px;
-
 
   padding:12px;
 
-
   color:white;
-
 
   cursor:pointer;
 
+  font-family:inherit;
 
   font-size:15px;
 
-
-  font-weight:700;
-
+  font-weight:650;
 
   transition:.3s ease;
 
-
 }
-
 
 
 
 .edit-btn {
 
-
-  background:linear-gradient(
-    135deg,
-    #2563eb,
-    #1d4ed8
+  background:
+  linear-gradient(
+  135deg,
+  var(--primary),
+  var(--primary-dark)
   );
 
-
 }
-
-
-
-.edit-btn:hover {
-
-
-  transform:translateY(-3px);
-
-
-  box-shadow:
-
-  0 8px 18px rgba(37,99,235,.35);
-
-
-}
-
-
 
 
 
 .delete-btn {
 
-
-  background:linear-gradient(
-    135deg,
-    #ef4444,
-    #b91c1c
+  background:
+  linear-gradient(
+  135deg,
+  var(--danger),
+  var(--danger-dark)
   );
-
 
 }
 
 
 
+.edit-btn:hover,
 .delete-btn:hover {
-
 
   transform:translateY(-3px);
 
-
-  box-shadow:
-
-  0 8px 18px rgba(239,68,68,.35);
-
-
 }
-
-
 
 
 
 .edit-btn:active,
 .delete-btn:active {
 
-
   transform:scale(.96);
-
 
 }
 
@@ -361,105 +330,55 @@
 
 
 
-
 /* ==========================
-   Tablet
+   Responsive
 ========================== */
 
 
 @media(max-width:1000px){
 
-
 .student-list {
-
 
   grid-template-columns:
   repeat(2,minmax(250px,1fr));
 
+}
 
 }
 
-
-}
-
-
-
-
-
-
-/* ==========================
-   Mobile
-========================== */
 
 
 @media(max-width:700px){
 
-
 .student-list {
-
 
   grid-template-columns:1fr;
 
-
 }
-
 
 
 .filter-box {
 
-
   flex-direction:column;
 
-
-  padding:15px;
-
-
 }
-
 
 
 .actions {
 
-
   flex-direction:column;
 
-
 }
-
-
-
-.edit-btn,
-.delete-btn {
-
-
-  width:100%;
-
-
-}
-
 
 
 .student-card {
 
-
   min-height:auto;
 
+}
 
 }
 
-
-
-}
-
-
-
-
-
-
-
-/* ==========================
-   Small Phones
-========================== */
 
 
 @media(max-width:400px){
@@ -467,54 +386,31 @@
 
 .student-card {
 
-
   padding:18px;
 
-
 }
-
 
 
 .student-image {
 
-
   width:90px;
-
 
   height:90px;
 
-
 }
-
 
 
 .student-card h3 {
 
-
   font-size:20px;
 
-
 }
-
 
 
 .student-card p {
 
-
   font-size:14px;
 
-
 }
-
-
-
-.filter-box {
-
-
-  padding:12px;
-
-
-}
-
 
 }
