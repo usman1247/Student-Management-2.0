@@ -1,17 +1,7 @@
-import { useState } from "react";
-
-import Navbar from "../components/Navbar";
-import StudentForm from "../components/StudentForm";
-import StudentCard from "../components/StudentCard";
-import "../css/Modal.css";
 import "../css/Dashboard.css";
 
 
 function Dashboard() {
-
-  const user = JSON.parse(localStorage.getItem("user"));
-
-  const [showForm, setShowForm] = useState(false);
 
 
   return (
@@ -19,72 +9,18 @@ function Dashboard() {
     <div className="dashboard">
 
 
-      <Navbar />
-
-
       <div className="dashboard-content">
 
 
         <h1>
-        Dashboard
+          Dashboard
         </h1>
 
 
-        <button
+        <p>
+          Welcome to Student Management Portal
+        </p>
 
-          className="add-student-btn"
-
-          onClick={() => setShowForm(true)}
-
-        >
-
-          + Add Student
-
-        </button>
-
-
-
-        {showForm && (
-
-          <div className="modal-overlay">
-
-            <div className="student-modal">
-
-
-              <button
-
-                className="close-modal"
-
-                onClick={() => setShowForm(false)}
-
-              >
-                ✕
-              </button>
-
-
-
-              <StudentForm
-
-                closeForm={() => setShowForm(false)}
-
-              />
-
-
-            </div>
-
-          </div>
-
-        )}
-
-
-
-        <h2>
-          All Students
-        </h2>
-
-
-
-        <StudentCard />
 
 
       </div>
@@ -93,6 +29,7 @@ function Dashboard() {
     </div>
 
   );
+
 
 }
 
