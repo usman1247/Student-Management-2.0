@@ -1,0 +1,90 @@
+.splash-container {
+
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  background: white;
+
+}
+
+
+/* Logo fade animation */
+
+.splash-logo {
+
+  width: 180px;
+  height: auto;
+
+  animation: fadeIn 1.2s ease-in-out;
+
+}
+
+
+/* Loading spinner */
+
+.spinner {
+
+  width: 28px;
+  height: 28px;
+
+  margin-top: 25px;
+
+  border: 3px solid rgba(255,255,255,0.4);
+
+  border-top: 3px solid white;
+
+  border-radius: 50%;
+
+  animation: spin 1s linear infinite;
+
+}
+
+
+/* Animations */
+
+
+@keyframes fadeIn {
+
+  from {
+
+    opacity: 0;
+
+    transform: scale(0.9);
+
+  }
+
+
+  to {
+
+    opacity: 1;
+
+    transform: scale(1);
+
+  }
+
+}
+
+
+
+@keyframes spin {
+
+  from {
+
+    transform: rotate(0deg);
+
+  }
+
+
+  to {
+
+    transform: rotate(360deg);
+
+  }
+
+}

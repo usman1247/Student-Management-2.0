@@ -22,8 +22,11 @@ function Signup() {
 
   const [image, setImage] = useState(null);
 
-
   const [loading, setLoading] = useState(false);
+
+  const [message, setMessage] = useState("");
+
+  const [error, setError] = useState("");
 
 
 
@@ -37,8 +40,9 @@ function Signup() {
 
     });
 
-  };
+    setError("");
 
+  };
 
 
 
@@ -51,39 +55,28 @@ function Signup() {
 
       setLoading(true);
 
+      setError("");
+
+      setMessage("");
+
 
 
       const formData = new FormData();
 
 
-      formData.append(
-        "name",
-        form.name
-      );
+      formData.append("name", form.name);
 
+      formData.append("email", form.email);
 
-      formData.append(
-        "email",
-        form.email
-      );
-
-
-      formData.append(
-        "password",
-        form.password
-      );
+      formData.append("password", form.password);
 
 
 
       if (image) {
 
-        formData.append(
-          "image",
-          image
-        );
+        formData.append("image", image);
 
       }
-
 
 
 
@@ -107,18 +100,21 @@ function Signup() {
 
 
 
+      setMessage("Account created successfully!");
 
-      alert("Account created successfully!");
 
 
-      navigate("/");
+      setTimeout(() => {
+
+        navigate("/");
+
+      }, 1500);
 
 
 
     } catch (error) {
 
-
-      alert(
+      setError(
 
         error.response?.data?.message ||
 
@@ -129,12 +125,9 @@ function Signup() {
 
     } finally {
 
-
       setLoading(false);
 
-
     }
-
 
   };
 
@@ -144,13 +137,40 @@ function Signup() {
 
     <div className="signup-container">
 
+
       <div className="signup-card">
 
 
         <h1>Create Account</h1>
 
 
-        <p>Register to use Student Management</p>
+        <p>
+          Register to use Student Management
+        </p>
+
+
+
+        {error && (
+
+          <div className="signup-error">
+
+            {error}
+
+          </div>
+
+        )}
+
+
+
+        {message && (
+
+          <div className="signup-success">
+
+            {message}
+
+          </div>
+
+        )}
 
 
 
@@ -162,23 +182,15 @@ function Signup() {
             <FaUser />
 
             <input
-
               type="text"
-
               name="name"
-
               placeholder="Full Name"
-
               value={form.name}
-
               onChange={handleChange}
-
               required
-
             />
 
           </div>
-
 
 
 
@@ -187,23 +199,15 @@ function Signup() {
             <FaEnvelope />
 
             <input
-
               type="email"
-
               name="email"
-
               placeholder="Email"
-
               value={form.email}
-
               onChange={handleChange}
-
               required
-
             />
 
           </div>
-
 
 
 
@@ -212,23 +216,15 @@ function Signup() {
             <FaLock />
 
             <input
-
               type="password"
-
               name="password"
-
               placeholder="Password"
-
               value={form.password}
-
               onChange={handleChange}
-
               required
-
             />
 
           </div>
-
 
 
 
@@ -248,7 +244,6 @@ function Signup() {
 
 
 
-
           <button type="submit">
 
             {loading ? "Creating..." : "Create Account"}
@@ -265,12 +260,15 @@ function Signup() {
 
           Already have an account?{" "}
 
-          <Link to="/">Login</Link>
+          <Link to="/">
+            Login
+          </Link>
 
         </p>
 
 
       </div>
+
 
     </div>
 
